@@ -1746,6 +1746,260 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    /* =====================================================================
+       Mobile Mode (only active when html.mobile-mode is applied)
+       Desktop stays 100% unchanged when mobile-mode is off.
+       ===================================================================== */
+    .mobile-bottom-nav {
+      display: none;
+    }
+    .popover-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 115;
+    }
+    .popover-backdrop.open { display: block; }
+    .popover-sheet-handle {
+      display: none;
+    }
+
+    html.mobile-mode body {
+      overscroll-behavior-y: contain;
+    }
+    html.mobile-mode .mobile-bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      gap: 2px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+    .mbn-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      position: relative;
+      min-height: 44px;
+      transition: background 0.12s, color 0.12s;
+    }
+    .mbn-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .mbn-btn.mbn-add {
+      color: var(--primary);
+    }
+    .mbn-icon {
+      font-size: 17px;
+      line-height: 1;
+      position: relative;
+    }
+    .mbn-badge {
+      position: absolute;
+      top: -5px;
+      right: -11px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+
+    html.mobile-mode .sb-switcher-select {
+      display: none;
+    }
+    html.mobile-mode .scroll-view {
+      padding: 12px 12px 24px;
+    }
+    html.mobile-mode .board-toolbar {
+      padding: 10px 12px;
+      gap: 8px;
+    }
+    html.mobile-mode .board-title {
+      font-size: 16.5px;
+    }
+    html.mobile-mode .mobile-filter-drawer {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    html.mobile-mode .mobile-col-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    html.mobile-mode .mobile-col-tabs::-webkit-scrollbar { display: none; }
+    .mobile-col-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .mobile-col-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    html.mobile-mode .board-canvas.mobile-single-col {
+      padding: 10px 10px 16px;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      overflow-y: hidden;
+    }
+    html.mobile-mode .board-canvas.mobile-single-col .board-column {
+      width: 100%;
+      min-width: 0;
+      max-height: 100%;
+      flex: 1;
+    }
+
+    /* Always expose Move/Star card buttons in Mobile Mode */
+    html.mobile-mode .task-card .card-right-actions:not(.has-focus) {
+      position: static;
+      opacity: 1;
+      pointer-events: auto;
+      background: transparent;
+      box-shadow: none;
+      padding: 0;
+    }
+    html.mobile-mode .task-card .card-hover-actions {
+      position: static !important;
+      transform: none !important;
+      margin-right: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    html.mobile-mode .task-card .icon-btn-sm,
+    html.mobile-mode .task-card .star-btn {
+      width: 28px;
+      height: 28px;
+      opacity: 0.78;
+    }
+    html.mobile-mode .task-card .star-btn.focused {
+      opacity: 1 !important;
+    }
+
+    /* Mobile Sidebar Touch Controls */
+    html.mobile-mode .nav-item.sb-touch-manage .nav-count-hide-hover {
+      display: none;
+    }
+    html.mobile-mode .nav-item.sb-touch-manage .project-actions-hover {
+      opacity: 1;
+      pointer-events: auto;
+      position: static;
+      transform: none;
+      flex-shrink: 0;
+    }
+    html.mobile-mode .nav-item.sb-touch-manage .nav-item-label {
+      padding-right: 4px !important;
+    }
+
+    /* Mobile Shopping In-Store & Bigger Touch Targets */
+    html.mobile-mode .shop-row {
+      padding: 12px 12px;
+      gap: 12px;
+    }
+    html.mobile-mode .check-btn.check-lg {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 8px;
+    }
+    html.mobile-mode .qty-stepper button {
+      width: 32px;
+      height: 32px;
+      font-size: 15px;
+    }
+    html.mobile-mode .qty-stepper span {
+      min-width: 26px;
+      font-size: 13.5px;
+    }
+    html.mobile-mode .shopping-instore .shop-row {
+      padding: 14px 12px;
+    }
+    html.mobile-mode .shopping-instore .shop-name {
+      font-size: 16px !important;
+    }
+
+    /* Mobile Bottom-Sheet Popover & Safe-Area Adjustments */
+    html.mobile-mode .popover.open {
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      top: auto !important;
+      width: 100%;
+      max-width: 100%;
+      border-radius: 18px 18px 0 0;
+      padding: 8px 12px calc(16px + env(safe-area-inset-bottom));
+      max-height: 76dvh;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28);
+      animation: sheetUp 0.16s ease-out;
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(24px); opacity: 0.5; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    html.mobile-mode .popover-sheet-handle {
+      display: block;
+      width: 38px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      margin: 2px auto 8px;
+    }
+    html.mobile-mode .popover-item {
+      padding: 11px 12px;
+      font-size: 15px;
+    }
+    html.mobile-mode .modal-footer {
+      padding-bottom: calc(13px + env(safe-area-inset-bottom));
+    }
+    html.mobile-mode .toast-container {
+      bottom: calc(74px + env(safe-area-inset-bottom));
+      right: 12px;
+      left: 12px;
+      align-items: center;
+    }
   </style>
 </head>
 <body>
@@ -1779,6 +2033,9 @@
           <button id="sync-status-btn" class="sync-pill" onclick="handleSyncStatusClick()" title="Live JSON sync status">
             <!-- Rendered by JS -->
           </button>
+          <button class="icon-btn" id="view-mode-btn" onclick="cycleViewModePref()" title="Switch Auto / Mobile / Desktop layout on this device" style="font-size:14px;">
+            <!-- Icon set by JS -->
+          </button>
           <button class="icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Toggle dark/light mode">
             <!-- Icon set by JS -->
           </button>
@@ -1791,6 +2048,7 @@
       <div class="view-container" id="view-container">
         <!-- Rendered by JS -->
       </div>
+      <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobile Navigation"></nav>
     </main>
   </div>
 
@@ -1799,7 +2057,8 @@
     <div id="modal-card" class="modal-card"></div>
   </div>
 
-  <!-- Context Popover -->
+  <!-- Context Popover / Mobile Bottom Sheet -->
+  <div id="popover-backdrop" class="popover-backdrop" onclick="closePopover()"></div>
   <div id="popover" class="popover"></div>
 
   <!-- Toasts -->
@@ -2613,6 +2872,59 @@
     };
     if (cloudSync.token && cloudSync.gistId) {
       cloudSync.status = cloudSync.dirty ? 'pending' : 'synced';
+    }
+
+    const VIEW_MODE_KEY = 'boardflow_view_mode_pref';
+    let mobileActiveColIds = {};
+    let mobileBoardFiltersOpen = false;
+    let mobileInStoreMode = false;
+    let mobileShopShowExtras = false;
+    let mobileSidebarManage = false;
+
+    function getViewModePref() {
+      const v = localStorage.getItem(VIEW_MODE_KEY);
+      return (v === 'mobile' || v === 'desktop') ? v : 'auto';
+    }
+
+    function setViewModePref(mode) {
+      const clean = (mode === 'mobile' || mode === 'desktop') ? mode : 'auto';
+      localStorage.setItem(VIEW_MODE_KEY, clean);
+      applyLayoutMode();
+      render();
+      if (document.getElementById('modal-backdrop')?.classList.contains('open') && document.getElementById('cloud-sync-panel')) {
+        openDataModal();
+      }
+      showToast(clean === 'auto' ? 'Layout: Auto (matches screen & touch)' : clean === 'mobile' ? 'Layout: Mobile Mode' : 'Layout: Desktop Mode');
+    }
+
+    function cycleViewModePref() {
+      const curr = getViewModePref();
+      const next = curr === 'auto' ? 'mobile' : curr === 'mobile' ? 'desktop' : 'auto';
+      setViewModePref(next);
+    }
+
+    function isTouchCapable() {
+      return (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)
+        || ('ontouchstart' in window && (navigator.maxTouchPoints || 0) > 0);
+    }
+
+    function isMobileMode() {
+      const pref = getViewModePref();
+      if (pref === 'mobile') return true;
+      if (pref === 'desktop') return false;
+      return window.innerWidth <= 820 && (isTouchCapable() || window.innerWidth <= 640);
+    }
+
+    function applyLayoutMode() {
+      document.documentElement.classList.toggle('mobile-mode', isMobileMode());
+    }
+
+    function renderViewModeBtn() {
+      const btn = document.getElementById('view-mode-btn');
+      if (!btn) return;
+      const pref = getViewModePref();
+      btn.textContent = pref === 'mobile' ? '📱' : pref === 'desktop' ? '💻' : '🪄';
+      btn.title = `Layout mode: ${pref === 'auto' ? 'Auto' : pref === 'mobile' ? 'Mobile' : 'Desktop'} (click to switch Auto / Mobile / Desktop)`;
     }
 
     function normalizeState(parsed) {
@@ -4900,6 +5212,17 @@
     }
 
     function positionPopover(pop, anchorEl) {
+      if (isMobileMode()) {
+        if (!pop.querySelector('.popover-sheet-handle')) {
+          pop.insertAdjacentHTML('afterbegin', '<div class="popover-sheet-handle"></div>');
+        }
+        pop.style.left = '';
+        pop.style.top = '';
+        pop.classList.add('open');
+        document.getElementById('popover-backdrop')?.classList.add('open');
+        return;
+      }
+      document.getElementById('popover-backdrop')?.classList.remove('open');
       pop.classList.add('open');
       const rect = anchorEl.getBoundingClientRect();
       const popRect = pop.getBoundingClientRect();
@@ -4913,7 +5236,8 @@
     }
 
     function closePopover() {
-      document.getElementById('popover').classList.remove('open');
+      document.getElementById('popover')?.classList.remove('open');
+      document.getElementById('popover-backdrop')?.classList.remove('open');
     }
 
     document.addEventListener('click', (e) => {
@@ -5863,6 +6187,14 @@
               </label>
             </div>
           </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;">📱 This Device Layout Mode</div>
+            <div class="segmented" title="Applies only to this browser/device">
+              <button type="button" class="${getViewModePref()==='auto'?'active':''}" onclick="setViewModePref('auto')">🪄 Auto</button>
+              <button type="button" class="${getViewModePref()==='mobile'?'active':''}" onclick="setViewModePref('mobile')">📱 Mobile</button>
+              <button type="button" class="${getViewModePref()==='desktop'?'active':''}" onclick="setViewModePref('desktop')">💻 Desktop</button>
+            </div>
+          </div>
           <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;flex-wrap:wrap;gap:10px;">
             <button class="btn btn-secondary btn-sm" onclick="resetToDemo()">Restore Demo Workspace</button>
             <button class="btn btn-danger btn-sm" onclick="startFreshWorkspace()">Start Blank Workspace</button>
@@ -6778,14 +7110,129 @@
       const sbTop = sb ? sb.scrollTop : 0;
       const scrollSnap = captureViewScroll(document);
 
+      applyLayoutMode();
       applySidebarState();
       renderSidebar();
       renderView();
+      renderMobileBottomNav();
       renderThemeIcon();
+      renderViewModeBtn();
       renderSyncStatus();
 
       if (sb) sb.scrollTop = sbTop;
       restoreViewScroll(document, scrollSnap);
+    }
+
+    function renderMobileBottomNav() {
+      const nav = document.getElementById('mobile-bottom-nav');
+      if (!nav) return;
+      if (!isMobileMode()) {
+        nav.innerHTML = '';
+        return;
+      }
+      const todayCount = getTodayAndFocusCount();
+      const shopCount = getShoppingOpenCount();
+      const isBoardOrList = ['board', 'checklist', 'overview', 'scheduled', 'automations'].includes(state.activeView);
+      nav.innerHTML = `
+        <button type="button" class="mbn-btn ${state.activeView === 'today' ? 'active' : ''}" onclick="switchView('today')">
+          <span class="mbn-icon">☀️${todayCount ? `<span class="mbn-badge">${todayCount > 99 ? '99+' : todayCount}</span>` : ''}</span>
+          <span>Today</span>
+        </button>
+        <button type="button" class="mbn-btn ${isBoardOrList ? 'active' : ''}" onclick="openMobileBoardsSheet(this,event)">
+          <span class="mbn-icon">📋</span>
+          <span>Boards</span>
+        </button>
+        <button type="button" class="mbn-btn ${state.activeView === 'shopping' ? 'active' : ''}" onclick="switchView('shopping')">
+          <span class="mbn-icon">🛒${shopCount ? `<span class="mbn-badge">${shopCount > 99 ? '99+' : shopCount}</span>` : ''}</span>
+          <span>Shop</span>
+        </button>
+        <button type="button" class="mbn-btn" onclick="openSearchModal()">
+          <span class="mbn-icon">🔍</span>
+          <span>Find</span>
+        </button>
+        <button type="button" class="mbn-btn mbn-add" onclick="openMobileQuickAdd()">
+          <span class="mbn-icon">＋</span>
+          <span>Add</span>
+        </button>
+      `;
+    }
+
+    function openMobileBoardsSheet(anchorEl, event) {
+      if (event) event.stopPropagation();
+      const pop = document.getElementById('popover');
+      if (!pop) return;
+      const orderedProjects = [...state.projects.filter(p => p.pinned), ...state.projects.filter(p => !p.pinned)];
+      const orderedLists = getOrderedChecklists();
+      const pref = getViewModePref();
+
+      pop.innerHTML = `
+        <div class="popover-title">Projects</div>
+        ${orderedProjects.map(p => {
+          const stats = getProjectStats(p);
+          const active = state.activeView === 'board' && state.activeProjectId === p.id;
+          return `
+            <button class="popover-item" style="${active ? 'font-weight:700;color:var(--primary);' : ''}" onclick="closePopover();switchView('board','${p.id}')">
+              <span>${escapeHtml(p.emoji)} ${escapeHtml(p.name)}</span>
+              <span style="font-size:12px;color:var(--text-muted);">${stats.open}</span>
+            </button>
+          `;
+        }).join('')}
+        <div class="popover-sep"></div>
+        <div class="popover-title">Lists</div>
+        <button class="popover-item" style="${state.activeView === 'shopping' ? 'font-weight:700;color:var(--primary);' : ''}" onclick="closePopover();switchView('shopping')">
+          <span>${escapeHtml(state.shopping?.emoji || '🛒')} Shopping List</span>
+          <span style="font-size:12px;color:var(--text-muted);">${getShoppingOpenCount()}</span>
+        </button>
+        ${orderedLists.map(cl => {
+          const openCnt = cl.items.filter(it => !it.checked).length;
+          const active = state.activeView === 'checklist' && state.activeChecklistId === cl.id;
+          return `
+            <button class="popover-item" style="${active ? 'font-weight:700;color:var(--primary);' : ''}" onclick="closePopover();switchView('checklist','${cl.id}')">
+              <span>${escapeHtml(cl.emoji || '📝')} ${escapeHtml(cl.name)}</span>
+              <span style="font-size:12px;color:var(--text-muted);">${openCnt}</span>
+            </button>
+          `;
+        }).join('')}
+        <div class="popover-sep"></div>
+        <div class="popover-title">Workspace &amp; Tools</div>
+        <button class="popover-item" onclick="closePopover();switchView('overview')"><span>🗂️ All Projects</span></button>
+        <button class="popover-item" onclick="closePopover();switchView('scheduled','all')"><span>⏳ Scheduled Tasks</span></button>
+        <button class="popover-item" onclick="closePopover();switchView('automations')"><span>⚡ Automations</span></button>
+        <button class="popover-item" onclick="closePopover();toggleSidebar(true)"><span>☰ Full Sidebar (Reorder / Edit)</span></button>
+        <button class="popover-item" onclick="closePopover();openDataModal()"><span>☁️ Sync &amp; Backup</span></button>
+        <button class="popover-item" onclick="closePopover();cycleViewModePref()"><span>${pref==='mobile'?'📱':pref==='desktop'?'💻':'🪄'} Layout: ${pref==='auto'?'Auto':pref==='mobile'?'Mobile':'Desktop'} (Tap to switch)</span></button>
+      `;
+      positionPopover(pop, anchorEl);
+    }
+
+    function openMobileQuickAdd() {
+      if (state.activeView === 'shopping') {
+        if (mobileInStoreMode) {
+          mobileInStoreMode = false;
+          render();
+        }
+        setTimeout(() => {
+          const inp = document.getElementById('shop-quick-input');
+          if (inp) { inp.scrollIntoView({ block: 'center' }); inp.focus(); }
+        }, 40);
+        return;
+      }
+      if (state.activeView === 'checklist') {
+        setTimeout(() => {
+          const inp = document.getElementById('cl-quick-input');
+          if (inp) { inp.scrollIntoView({ block: 'center' }); inp.focus(); }
+        }, 40);
+        return;
+      }
+      if (state.activeView === 'board') {
+        const proj = getProject(state.activeProjectId);
+        const colId = (proj && mobileActiveColIds[proj.id]) || proj?.columns[0]?.id;
+        if (proj && colId) {
+          openNewCardModal(proj.id, colId);
+          return;
+        }
+      }
+      openQuickCaptureModal();
     }
 
     function switchFromTopDropdown(val) {
@@ -6849,6 +7296,44 @@
       state.sidebarCollapsed[key] = !state.sidebarCollapsed[key];
       saveState();
       renderSidebar();
+    }
+
+    function toggleMobileSidebarManage() {
+      mobileSidebarManage = !mobileSidebarManage;
+      renderSidebar();
+    }
+
+    function moveItemWithinPinnedGroup(items, itemId, dir) {
+      const target = items.find(x => x.id === itemId);
+      if (!target) return null;
+      const pinned = items.filter(x => !!x.pinned);
+      const unpinned = items.filter(x => !x.pinned);
+      const group = target.pinned ? pinned : unpinned;
+      const idx = group.findIndex(x => x.id === itemId);
+      const nextIdx = idx + dir;
+      if (idx < 0 || nextIdx < 0 || nextIdx >= group.length) return null;
+      const [moved] = group.splice(idx, 1);
+      group.splice(nextIdx, 0, moved);
+      return [...pinned, ...unpinned];
+    }
+
+    function moveSidebarProjectByTouch(projectId, dir, e) {
+      if (e) e.stopPropagation();
+      const next = moveItemWithinPinnedGroup(state.projects, projectId, dir);
+      if (!next) return;
+      state.projects = next;
+      saveState();
+      render();
+    }
+
+    function moveSidebarChecklistByTouch(listId, dir, e) {
+      if (e) e.stopPropagation();
+      const next = moveItemWithinPinnedGroup(getOrderedChecklists(), listId, dir);
+      if (!next) return;
+      state.checklistSort = 'custom';
+      state.checklists = next;
+      saveState();
+      render();
     }
 
     function renderSidebar() {
@@ -6919,22 +7404,30 @@
               ${chev(!!sc.projects)}
               <span>Projects${sc.projects && state.projects.length ? ` (${state.projects.length})` : ''}</span>
             </button>
-            <button class="icon-btn-sm" title="New Project" onclick="openProjectModal()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </button>
+            <div style="display:flex;align-items:center;gap:4px;">
+              ${isMobileMode() && !sc.projects && state.projects.length > 0 ? `
+                <button type="button" class="btn btn-ghost btn-sm" style="padding:1px 6px;font-size:10.5px;border:1px solid var(--border);${mobileSidebarManage ? 'color:var(--primary);border-color:var(--primary);background:var(--primary-soft);' : ''}" onclick="toggleMobileSidebarManage()" title="Show touch edit &amp; reorder buttons">${mobileSidebarManage ? 'Done' : 'Edit'}</button>
+              ` : ''}
+              <button class="icon-btn-sm" title="New Project" onclick="openProjectModal()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
           </div>
           ${!sc.projects ? `
             <div style="display:flex;flex-direction:column;gap:2px;">
               ${(() => {
                 const orderedProjects = [...state.projects.filter(p => p.pinned), ...state.projects.filter(p => !p.pinned)];
-                return orderedProjects.map(p => {
+                const mobileManage = isMobileMode() && mobileSidebarManage;
+                return orderedProjects.map((p, i) => {
                   const stats = getProjectStats(p);
                   const isActive = state.activeView === 'board' && state.activeProjectId === p.id;
                   const pinnedCards = p.columns.flatMap(col => col.cards.filter(c => c.pinned && !c.done));
+                  const prevSameGroup = i > 0 && !!orderedProjects[i - 1].pinned === !!p.pinned;
+                  const nextSameGroup = i < orderedProjects.length - 1 && !!orderedProjects[i + 1].pinned === !!p.pinned;
                   return `
                     <div>
-                      <div class="nav-item project-nav-item ${isActive ? 'active' : ''}"
-                           draggable="true"
+                      <div class="nav-item project-nav-item ${isActive ? 'active' : ''} ${mobileManage ? 'sb-touch-manage' : ''}"
+                           draggable="${mobileManage ? 'false' : 'true'}"
                            onclick="switchView('board','${p.id}')"
                            ondragstart="onSidebarItemDragStart(event,'sidebar-project','${p.id}',${!!p.pinned})"
                            ondragend="onSidebarItemDragEnd()"
@@ -6945,6 +7438,10 @@
                         <span class="nav-item-label">${escapeHtml(p.name)}</span>
                         <span class="nav-count nav-count-hide-hover">${stats.open}</span>
                         <div class="project-actions-hover">
+                          ${mobileManage ? `
+                            <button type="button" class="icon-btn-sm" title="Move up" ${!prevSameGroup ? 'disabled style="opacity:0.25;pointer-events:none;"' : `onclick="moveSidebarProjectByTouch('${p.id}',-1,event)"`}>↑</button>
+                            <button type="button" class="icon-btn-sm" title="Move down" ${!nextSameGroup ? 'disabled style="opacity:0.25;pointer-events:none;"' : `onclick="moveSidebarProjectByTouch('${p.id}',1,event)"`}>↓</button>
+                          ` : ''}
                           <button class="icon-btn-sm" title="Edit project" onclick="event.stopPropagation();openProjectModal('${p.id}')">✎</button>
                           <button type="button" class="sb-pin-btn ${p.pinned ? 'pinned' : ''}" title="${p.pinned ? 'Unpin project' : 'Pin project to top'}" onclick="toggleProjectPin('${p.id}',event)">
                             ${renderPinIconSvg(!!p.pinned)}
@@ -6991,6 +7488,9 @@
                   <option value="alpha-asc" ${state.checklistSort==='alpha-asc'?'selected':''}>A–Z</option>
                 </select>
               ` : ''}
+              ${isMobileMode() && !sc.lists && (state.checklists || []).length > 0 ? `
+                <button type="button" class="btn btn-ghost btn-sm" style="padding:1px 6px;font-size:10.5px;border:1px solid var(--border);${mobileSidebarManage ? 'color:var(--primary);border-color:var(--primary);background:var(--primary-soft);' : ''}" onclick="toggleMobileSidebarManage()" title="Show touch edit &amp; reorder buttons">${mobileSidebarManage ? 'Done' : 'Edit'}</button>
+              ` : ''}
               <button class="icon-btn-sm" title="New Checklist" onclick="openChecklistModal()">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
@@ -7005,14 +7505,17 @@
               </button>
               ${(() => {
                 const orderedLists = getOrderedChecklists();
-                return orderedLists.map(cl => {
+                const mobileManage = isMobileMode() && mobileSidebarManage;
+                return orderedLists.map((cl, i) => {
                   const openCnt = cl.items.filter(it => !it.checked).length;
                   const isActive = state.activeView === 'checklist' && state.activeChecklistId === cl.id;
                   const pinnedItems = cl.items.filter(it => it.pinned && !it.checked);
+                  const prevSameGroup = i > 0 && !!orderedLists[i - 1].pinned === !!cl.pinned;
+                  const nextSameGroup = i < orderedLists.length - 1 && !!orderedLists[i + 1].pinned === !!cl.pinned;
                   return `
                     <div>
-                      <div class="nav-item project-nav-item ${isActive ? 'active' : ''}"
-                           draggable="true"
+                      <div class="nav-item project-nav-item ${isActive ? 'active' : ''} ${mobileManage ? 'sb-touch-manage' : ''}"
+                           draggable="${mobileManage ? 'false' : 'true'}"
                            onclick="switchView('checklist','${cl.id}')"
                            ondragstart="onSidebarItemDragStart(event,'sidebar-list','${cl.id}',${!!cl.pinned})"
                            ondragend="onSidebarItemDragEnd()"
@@ -7023,6 +7526,10 @@
                         <span class="nav-item-label">${escapeHtml(cl.name)}</span>
                         <span class="nav-count nav-count-hide-hover">${openCnt}</span>
                         <div class="project-actions-hover">
+                          ${mobileManage ? `
+                            <button type="button" class="icon-btn-sm" title="Move up" ${!prevSameGroup ? 'disabled style="opacity:0.25;pointer-events:none;"' : `onclick="moveSidebarChecklistByTouch('${cl.id}',-1,event)"`}>↑</button>
+                            <button type="button" class="icon-btn-sm" title="Move down" ${!nextSameGroup ? 'disabled style="opacity:0.25;pointer-events:none;"' : `onclick="moveSidebarChecklistByTouch('${cl.id}',1,event)"`}>↓</button>
+                          ` : ''}
                           <button class="icon-btn-sm" title="Edit list" onclick="event.stopPropagation();openChecklistModal('${cl.id}')">✎</button>
                           <button type="button" class="sb-pin-btn ${cl.pinned ? 'pinned' : ''}" title="${cl.pinned ? 'Unpin list' : 'Pin list to top'}" onclick="toggleChecklistPin('${cl.id}',event)">
                             ${renderPinIconSvg(!!cl.pinned)}
@@ -7118,6 +7625,32 @@
         .filter(({ visibleCards, colMatches }) => !q || colMatches || visibleCards.length > 0);
     }
 
+    function selectMobileBoardColumn(projId, colId) {
+      mobileActiveColIds[projId] = colId;
+      renderViewContentOnly();
+      setTimeout(() => {
+        const tab = document.querySelector(`.mobile-col-tab[data-col-id="${colId}"]`);
+        tab?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      }, 10);
+    }
+
+    function toggleMobileBoardFilters() {
+      mobileBoardFiltersOpen = !mobileBoardFiltersOpen;
+      render();
+    }
+
+    function promptAddMobileColumn(projId) {
+      const title = prompt('New list name:');
+      if (!title || !title.trim()) return;
+      const proj = getProject(projId);
+      if (!proj) return;
+      const newCol = { id: uid('col'), title: title.trim(), color: proj.color, cards: [] };
+      proj.columns.push(newCol);
+      mobileActiveColIds[projId] = newCol.id;
+      saveState();
+      render();
+    }
+
     function renderProjectBoardView(container) {
       const proj = getProject(state.activeProjectId);
       if (!proj) {
@@ -7125,61 +7658,88 @@
         return;
       }
       const stats = getProjectStats(proj);
+      const mobile = isMobileMode();
+      const hasActiveFilters = Boolean(state.boardSearch.trim() || state.boardFilter !== 'all' || !state.hideCompleted || state.compactCards || state.boardViewMode === 'list');
 
-      const toolbarHtml = `
-        <div class="board-toolbar">
-          <div class="board-title-group">
-            ${sidebarOpenBtnHtml()}
-            <button class="board-emoji-btn" onclick="openProjectModal('${proj.id}')" title="Customize project">${escapeHtml(proj.emoji)}</button>
-            <h1 class="board-title" onclick="openProjectModal('${proj.id}')" title="Click to edit project">${escapeHtml(proj.name)}</h1>
-            ${proj.showProgress !== false ? `
-              <div class="progress-pill" title="${stats.done} of ${stats.total} tasks completed">
-                <div class="progress-bar-mini"><div class="progress-bar-fill" style="width:${stats.pct}%;background:${proj.color}"></div></div>
-                <span>${stats.done}/${stats.total} done</span>
-              </div>
-            ` : ''}
+      const filterControlsHtml = `
+        <input id="board-search-input" type="text" placeholder="Filter cards or lists..." value="${escapeHtml(state.boardSearch)}" oninput="state.boardSearch=this.value;renderViewContentOnly()" style="padding:5px 10px;font-size:12.5px;${mobile ? 'flex:1;min-width:140px;' : 'width:165px;'}" />
+
+        <select onchange="state.boardFilter=this.value;renderViewContentOnly()" style="padding:5px 8px;font-size:12.5px;">
+          <option value="all" ${state.boardFilter==='all'?'selected':''}>All Cards</option>
+          <option value="ready" ${state.boardFilter==='ready'?'selected':''}>Ready (Unblocked)</option>
+          <option value="blocked" ${state.boardFilter==='blocked'?'selected':''}>Blocked</option>
+          <option value="high" ${state.boardFilter==='high'?'selected':''}>High Priority</option>
+          <option value="due" ${state.boardFilter==='due'?'selected':''}>Due Soon &amp; Overdue</option>
+          <option value="focused" ${state.boardFilter==='focused'?'selected':''}>Focused</option>
+        </select>
+
+        ${stats.done > 0 ? `
+          <button class="toggle-chip ${!state.hideCompleted ? 'on' : ''}" onclick="state.hideCompleted=!state.hideCompleted;saveState();render()" title="Show or hide completed tasks and Done list">
+            <span>✓</span> Done (${stats.done})
+          </button>
+        ` : ''}
+
+        ${stats.scheduled > 0 ? `
+          <button class="toggle-chip" onclick="switchView('scheduled','${proj.id}')" title="Open Scheduled view to review or edit hidden future items">
+            <span>⏳</span> Scheduled (${stats.scheduled})
+          </button>
+        ` : ''}
+
+        <button class="toggle-chip ${state.compactCards ? 'on' : ''}" onclick="state.compactCards=!state.compactCards;saveState();render()" title="Compact view: show only card titles">
+          Compact
+        </button>
+
+        <div class="segmented" title="Switch layout">
+          <button class="${state.boardViewMode==='kanban'?'active':''}" onclick="state.boardViewMode='kanban';saveState();render()">Board</button>
+          <button class="${state.boardViewMode==='list'?'active':''}" onclick="state.boardViewMode='list';saveState();render()">List</button>
+        </div>
+      `;
+
+      const settingsBtnHtml = `
+        <button class="icon-btn" onclick="openProjectModal('${proj.id}')" title="Project settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      `;
+
+      const toolbarHtml = mobile
+        ? `
+          <div class="board-toolbar">
+            <div class="board-title-group" style="flex:1;min-width:0;">
+              ${sidebarOpenBtnHtml()}
+              <button class="board-emoji-btn" style="width:30px;height:30px;font-size:16px;" onclick="openProjectModal('${proj.id}')" title="Customize project">${escapeHtml(proj.emoji)}</button>
+              <h1 class="board-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" onclick="openProjectModal('${proj.id}')" title="Click to edit project">${escapeHtml(proj.name)}</h1>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              <button type="button" class="toggle-chip ${mobileBoardFiltersOpen || hasActiveFilters ? 'on' : ''}" onclick="toggleMobileBoardFilters()" title="Search, filter &amp; view options">
+                <span>Filters</span>${hasActiveFilters ? ' ●' : ''}
+              </button>
+              ${settingsBtnHtml}
+            </div>
+            ${mobileBoardFiltersOpen ? `<div class="mobile-filter-drawer">${filterControlsHtml}</div>` : ''}
           </div>
-
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <input id="board-search-input" type="text" placeholder="Filter cards or lists..." value="${escapeHtml(state.boardSearch)}" oninput="state.boardSearch=this.value;renderViewContentOnly()" style="padding:5px 10px;font-size:12.5px;width:165px;" />
-
-            <select onchange="state.boardFilter=this.value;renderViewContentOnly()" style="padding:5px 8px;font-size:12.5px;">
-              <option value="all" ${state.boardFilter==='all'?'selected':''}>All Cards</option>
-              <option value="ready" ${state.boardFilter==='ready'?'selected':''}>Ready (Unblocked)</option>
-              <option value="blocked" ${state.boardFilter==='blocked'?'selected':''}>Blocked</option>
-              <option value="high" ${state.boardFilter==='high'?'selected':''}>High Priority</option>
-              <option value="due" ${state.boardFilter==='due'?'selected':''}>Due Soon &amp; Overdue</option>
-              <option value="focused" ${state.boardFilter==='focused'?'selected':''}>Focused</option>
-            </select>
-
-            ${stats.done > 0 ? `
-              <button class="toggle-chip ${!state.hideCompleted ? 'on' : ''}" onclick="state.hideCompleted=!state.hideCompleted;saveState();render()" title="Show or hide completed tasks and Done list">
-                <span>✓</span> Done (${stats.done})
-              </button>
-            ` : ''}
-
-            ${stats.scheduled > 0 ? `
-              <button class="toggle-chip" onclick="switchView('scheduled','${proj.id}')" title="Open Scheduled view to review or edit hidden future items">
-                <span>⏳</span> Scheduled (${stats.scheduled})
-              </button>
-            ` : ''}
-
-            <button class="toggle-chip ${state.compactCards ? 'on' : ''}" onclick="state.compactCards=!state.compactCards;saveState();render()" title="Compact view: show only card titles">
-              Compact
-            </button>
-
-            <div class="segmented" title="Switch layout">
-              <button class="${state.boardViewMode==='kanban'?'active':''}" onclick="state.boardViewMode='kanban';saveState();render()">Board</button>
-              <button class="${state.boardViewMode==='list'?'active':''}" onclick="state.boardViewMode='list';saveState();render()">List</button>
+          <div id="board-body-slot" style="flex:1;min-height:0;display:flex;flex-direction:column;"></div>
+        `
+        : `
+          <div class="board-toolbar">
+            <div class="board-title-group">
+              ${sidebarOpenBtnHtml()}
+              <button class="board-emoji-btn" onclick="openProjectModal('${proj.id}')" title="Customize project">${escapeHtml(proj.emoji)}</button>
+              <h1 class="board-title" onclick="openProjectModal('${proj.id}')" title="Click to edit project">${escapeHtml(proj.name)}</h1>
+              ${proj.showProgress !== false ? `
+                <div class="progress-pill" title="${stats.done} of ${stats.total} tasks completed">
+                  <div class="progress-bar-mini"><div class="progress-bar-fill" style="width:${stats.pct}%;background:${proj.color}"></div></div>
+                  <span>${stats.done}/${stats.total} done</span>
+                </div>
+              ` : ''}
             </div>
 
-            <button class="icon-btn" onclick="openProjectModal('${proj.id}')" title="Project settings">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            </button>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              ${filterControlsHtml}
+              ${settingsBtnHtml}
+            </div>
           </div>
-        </div>
-        <div id="board-body-slot" style="flex:1;min-height:0;display:flex;flex-direction:column;"></div>
-      `;
+          <div id="board-body-slot" style="flex:1;min-height:0;display:flex;flex-direction:column;"></div>
+        `;
       container.innerHTML = toolbarHtml;
       renderViewContentOnly();
     }
@@ -7208,8 +7768,32 @@
     function renderProjectKanbanMode(proj) {
       const entries = getFilteredBoardColumns(proj);
       const q = state.boardSearch.trim();
-      const colsHtml = entries.length
-        ? entries.map(({ col, visibleCards }) => {
+      const mobile = isMobileMode();
+
+      let renderEntries = entries;
+      let colTabsHtml = '';
+      if (mobile) {
+        let activeColId = mobileActiveColIds[proj.id];
+        if (!entries.some(e => e.col.id === activeColId)) {
+          activeColId = entries[0]?.col.id || null;
+        }
+        mobileActiveColIds[proj.id] = activeColId;
+        renderEntries = activeColId ? entries.filter(e => e.col.id === activeColId) : entries;
+        colTabsHtml = `
+          <div class="mobile-col-tabs">
+            ${entries.map(({ col, visibleCards }) => `
+              <button type="button" class="mobile-col-tab ${col.id === activeColId ? 'active' : ''}" data-col-id="${col.id}" onclick="selectMobileBoardColumn('${proj.id}','${col.id}')">
+                <span>${escapeHtml(col.title)}</span>
+                <span style="opacity:0.75;font-size:11px;">${visibleCards.length}</span>
+              </button>
+            `).join('')}
+            <button type="button" class="mobile-col-tab" onclick="promptAddMobileColumn('${proj.id}')" title="Add another list">＋ List</button>
+          </div>
+        `;
+      }
+
+      const colsHtml = renderEntries.length
+        ? renderEntries.map(({ col, visibleCards }) => {
         const cardsHtml = visibleCards.length
           ? visibleCards.map(c => renderCardHtml(proj, col, c)).join('')
           : `<div class="empty-column-hint">${col.cards.length ? 'No cards match filter' : 'Drop cards here or add one below'}</div>`;
@@ -7272,14 +7856,17 @@
         : `<div class="panel" style="padding:32px;margin:auto;text-align:center;color:var(--text-muted);max-width:420px;">No lists or cards match "${escapeHtml(q)}". <button class="btn btn-secondary btn-sm" style="margin-left:8px;" onclick="clearBoardSearch()">Clear filter</button></div>`;
 
       return `
-        <div class="board-canvas ${state.compactCards ? 'compact' : ''}">
+        ${colTabsHtml}
+        <div class="board-canvas ${state.compactCards ? 'compact' : ''} ${mobile ? 'mobile-single-col' : ''}">
           ${colsHtml}
-          <div class="add-column-box">
-            <form onsubmit="event.preventDefault();addColumn('${proj.id}')" style="display:flex;flex-direction:column;gap:8px;">
-              <input id="new-column-input" type="text" placeholder="+ Add another list..." style="padding:8px 10px;font-size:13.5px;" />
-              <button type="submit" class="btn btn-secondary btn-sm" style="align-self:flex-start;">Add List</button>
-            </form>
-          </div>
+          ${!mobile ? `
+            <div class="add-column-box">
+              <form onsubmit="event.preventDefault();addColumn('${proj.id}')" style="display:flex;flex-direction:column;gap:8px;">
+                <input id="new-column-input" type="text" placeholder="+ Add another list..." style="padding:8px 10px;font-size:13.5px;" />
+                <button type="submit" class="btn btn-secondary btn-sm" style="align-self:flex-start;">Add List</button>
+              </form>
+            </div>
+          ` : ''}
         </div>
       `;
     }
@@ -7805,8 +8392,21 @@
     // -------------------------------------------------------------------------
     // Shopping List View
     // -------------------------------------------------------------------------
+    function toggleMobileInStoreMode() {
+      mobileInStoreMode = !mobileInStoreMode;
+      render();
+    }
+
+    function toggleMobileShopExtras() {
+      mobileShopShowExtras = !mobileShopShowExtras;
+      render();
+    }
+
     function renderShoppingView(container) {
       const shop = state.shopping;
+      const mobile = isMobileMode();
+      const inStore = mobile && mobileInStoreMode;
+      const showExtras = !mobile || mobileShopShowExtras;
       const storeFilter = shop.activeStore || 'All';
       const shopSort = shop.sortBy || 'added-desc';
       const filtered = shop.items.filter(i => storeFilter === 'All' || i.store === storeFilter);
@@ -7830,7 +8430,7 @@
       }
 
       container.innerHTML = `
-        <div class="scroll-view">
+        <div class="scroll-view ${inStore ? 'shopping-instore' : ''}">
           <div class="container-md">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
               <div style="display:flex;align-items:center;gap:10px;">
@@ -7839,53 +8439,69 @@
                 <h1 class="board-title" style="font-size:21px;" onclick="openShoppingEmojiModal()" title="Click to customize icon">Shopping List</h1>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                ${mobile ? `
+                  <button type="button" class="toggle-chip ${inStore ? 'on' : ''}" onclick="toggleMobileInStoreMode()" title="Hide add/sort bars for distraction-free aisle check-off">
+                    <span>🛍️</span> ${inStore ? 'Exit Store Mode' : 'In-Store Mode'}
+                  </button>
+                ` : ''}
                 ${checkedItems.length ? `
                   <button class="toggle-chip ${shop.showChecked ? 'on' : ''}" onclick="state.shopping.showChecked=!state.shopping.showChecked;saveState();render()" title="Show or hide already checked-off items">
                     <span>✓</span> Checked (${checkedItems.length})
                   </button>
                 ` : ''}
-                <select onchange="state.shopping.groupBy=this.value;saveState();render()" style="padding:6px 10px;font-size:12.5px;">
-                  <option value="category" ${shop.groupBy==='category'?'selected':''}>Group by Aisle</option>
-                  <option value="store" ${shop.groupBy==='store'?'selected':''}>Group by Store</option>
-                  <option value="flat" ${shop.groupBy==='flat'?'selected':''}>Flat List</option>
-                </select>
-                <select onchange="state.shopping.sortBy=this.value;saveState();render()" style="padding:6px 10px;font-size:12.5px;" title="Sort items">
-                  <option value="added-desc" ${shopSort==='added-desc'?'selected':''}>Sort: Newest</option>
-                  <option value="added-asc" ${shopSort==='added-asc'?'selected':''}>Sort: Oldest</option>
-                  <option value="alpha-asc" ${shopSort==='alpha-asc'?'selected':''}>Sort: A → Z</option>
-                </select>
-                <button class="btn btn-secondary btn-sm" onclick="copyShoppingList()">📋 Copy List</button>
+                ${!inStore ? `
+                  <select onchange="state.shopping.groupBy=this.value;saveState();render()" style="padding:6px 10px;font-size:12.5px;">
+                    <option value="category" ${shop.groupBy==='category'?'selected':''}>Group by Aisle</option>
+                    <option value="store" ${shop.groupBy==='store'?'selected':''}>Group by Store</option>
+                    <option value="flat" ${shop.groupBy==='flat'?'selected':''}>Flat List</option>
+                  </select>
+                  <select onchange="state.shopping.sortBy=this.value;saveState();render()" style="padding:6px 10px;font-size:12.5px;" title="Sort items">
+                    <option value="added-desc" ${shopSort==='added-desc'?'selected':''}>Sort: Newest</option>
+                    <option value="added-asc" ${shopSort==='added-asc'?'selected':''}>Sort: Oldest</option>
+                    <option value="alpha-asc" ${shopSort==='alpha-asc'?'selected':''}>Sort: A → Z</option>
+                  </select>
+                  ${!mobile ? `<button class="btn btn-secondary btn-sm" onclick="copyShoppingList()">📋 Copy List</button>` : ''}
+                ` : ''}
               </div>
             </div>
 
-            <!-- Quick Add Bar -->
-            <div class="shopping-add-bar">
-              <form class="shopping-input-row" onsubmit="event.preventDefault();addShoppingItem()">
-                <input id="shop-quick-input" class="shopping-main-input" type="text" placeholder="Add item (e.g. '2 Oat milk @Target', 'Honeycrisp apples')..." />
-                <select id="shop-cat-select" class="shopping-select" title="Aisle / Category">
-                  <option value="auto">Auto Aisle</option>
-                  ${SHOPPING_CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.id}</option>`).join('')}
-                </select>
-                <select id="shop-store-select" class="shopping-select" title="Store">
-                  ${shop.stores.map(s => `<option value="${escapeHtml(s)}" ${(storeFilter !== 'All' && storeFilter === s) ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
-                </select>
-                <button type="submit" class="btn btn-primary">＋ Add</button>
-              </form>
-
-              <!-- Staples Quick-Add -->
-              <div class="staples-bar">
-                <span style="font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;margin-right:2px;">Quick Staples:</span>
-                ${getQuickStaples(10).map(st => `
-                  <button type="button" class="staple-chip" onclick="addStapleToShopping('${escapeJsAttr(st.name)}')" title="Added ${st.count} time${st.count===1?'':'s'} · Click to add (${escapeHtml(st.store || 'Grocery')})">
-                    <span>＋ ${escapeHtml(st.name)}</span>
-                    <span style="opacity:0.55;font-size:11px;margin-left:2px;" onclick="removeStaple('${escapeJsAttr(st.name)}',event)" title="Hide from Quick Staples">✕</span>
-                  </button>
-                `).join('')}
-                <form onsubmit="event.preventDefault();addCustomStaple()" style="display:inline-flex;gap:4px;">
-                  <input id="new-staple-input" type="text" placeholder="+ save staple" style="padding:3px 8px;font-size:12px;width:105px;border-radius:999px;" />
+            ${!inStore ? `
+              <!-- Quick Add Bar -->
+              <div class="shopping-add-bar">
+                <form class="shopping-input-row" onsubmit="event.preventDefault();addShoppingItem()">
+                  <input id="shop-quick-input" class="shopping-main-input" type="text" placeholder="Add item (e.g. '2 Oat milk @Target', 'Honeycrisp apples')..." />
+                  ${showExtras ? `
+                    <select id="shop-cat-select" class="shopping-select" title="Aisle / Category">
+                      <option value="auto">Auto Aisle</option>
+                      ${SHOPPING_CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.id}</option>`).join('')}
+                    </select>
+                    <select id="shop-store-select" class="shopping-select" title="Store">
+                      ${shop.stores.map(s => `<option value="${escapeHtml(s)}" ${(storeFilter !== 'All' && storeFilter === s) ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
+                    </select>
+                  ` : ''}
+                  ${mobile ? `
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="toggleMobileShopExtras()" title="Show Aisle, Store &amp; Quick Staples">${showExtras ? 'Less ▲' : 'Options ▾'}</button>
+                  ` : ''}
+                  <button type="submit" class="btn btn-primary">＋ Add</button>
                 </form>
+
+                ${showExtras ? `
+                  <!-- Staples Quick-Add -->
+                  <div class="staples-bar">
+                    <span style="font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;margin-right:2px;">Quick Staples:</span>
+                    ${getQuickStaples(10).map(st => `
+                      <button type="button" class="staple-chip" onclick="addStapleToShopping('${escapeJsAttr(st.name)}')" title="Added ${st.count} time${st.count===1?'':'s'} · Click to add (${escapeHtml(st.store || 'Grocery')})">
+                        <span>＋ ${escapeHtml(st.name)}</span>
+                        <span style="opacity:0.55;font-size:11px;margin-left:2px;" onclick="removeStaple('${escapeJsAttr(st.name)}',event)" title="Hide from Quick Staples">✕</span>
+                      </button>
+                    `).join('')}
+                    <form onsubmit="event.preventDefault();addCustomStaple()" style="display:inline-flex;gap:4px;">
+                      <input id="new-staple-input" type="text" placeholder="+ save staple" style="padding:3px 8px;font-size:12px;width:105px;border-radius:999px;" />
+                    </form>
+                  </div>
+                ` : ''}
               </div>
-            </div>
+            ` : ''}
 
             <!-- Store Filter Tabs -->
             <div class="store-tabs">
@@ -7900,12 +8516,14 @@
                   </button>
                 `;
               }).join('')}
-              <form onsubmit="event.preventDefault();addCustomStore()" style="display:inline-flex;align-items:center;">
-                <input id="new-store-input" type="text" placeholder="+ Add store" style="padding:4px 10px;font-size:12px;width:100px;border-radius:999px;" />
-              </form>
-              <button type="button" class="store-tab" onclick="openManageStoresModal()" title="Rename, reorder, add, or remove stores">
-                ✎ Edit Stores
-              </button>
+              ${!inStore ? `
+                <form onsubmit="event.preventDefault();addCustomStore()" style="display:inline-flex;align-items:center;">
+                  <input id="new-store-input" type="text" placeholder="+ Add store" style="padding:4px 10px;font-size:12px;width:100px;border-radius:999px;" />
+                </form>
+                <button type="button" class="store-tab" onclick="openManageStoresModal()" title="Rename, reorder, add, or remove stores">
+                  ✎ Edit Stores
+                </button>
+              ` : ''}
             </div>
 
             <!-- Active Shopping Groups -->
@@ -9389,7 +10007,14 @@
       }
     });
 
-    window.addEventListener('resize', applySidebarState);
+    window.addEventListener('resize', () => {
+      const wasMobile = document.documentElement.classList.contains('mobile-mode');
+      applyLayoutMode();
+      applySidebarState();
+      if (wasMobile !== isMobileMode()) {
+        render();
+      }
+    });
     window.addEventListener('focus', () => {
       if (fileHandle && fileSyncStatus === 'synced') syncFromDiskIfNewer(false);
       if (isCloudConfigured()) pullFromGist(false, true);
